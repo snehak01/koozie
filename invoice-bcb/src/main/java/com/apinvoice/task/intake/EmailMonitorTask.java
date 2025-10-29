@@ -90,9 +90,9 @@ public class EmailMonitorTask implements GenericTask {
 	}
 	
 	
-	public TaskRunnerOutput run1() {
-		System.out.println("sample method");
-		return null;
-	}
+	/*
+	 * public TaskRunnerOutput run1() { System.out.println("sample method"); return
+	 * null; }
+	 */
 
 }
