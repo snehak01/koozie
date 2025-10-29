@@ -47,6 +47,7 @@ public class EmailMonitorTask implements GenericTask {
 	
 	RPA rpa;
 	private S3Service s3Service;
+	
 
 	@Inject
 	public EmailMonitorTask(Logger log,S3Service s3Service, Injector injector, InputRepository inputRepository, ConfigRepository configRepository,XpathConfigRepository xpathConfigRepository, EmailRead emailRead, DownloadAttachmentMails downloadAttachmentMails, MultipleResults results, SingleResult singleResult) {
@@ -87,5 +88,11 @@ public class EmailMonitorTask implements GenericTask {
 				new SingleResult().withColumn("total_invoices_to_process", ""+transactionList.size()))
 				.collect(MultipleResults.toMultipleResults());
 	}
+	
+	
+	/*
+	 * public TaskRunnerOutput run1() { System.out.println("sample method"); return
+	 * null; }
+	 */
 
 }
