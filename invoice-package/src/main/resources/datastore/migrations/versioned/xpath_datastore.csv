@@ -1,0 +1,78 @@
+key,value
+draft_xpath,[CLASS:NetUIWBTreeDisplayNode; REGEXPNAME:^Drafts.*$]
+enable_micro_xpath,[CLASS:NetUIButton; NAME:Enable Macros; TEXT:Enable Macros]
+outlook_security_notice_window_xpath,(?i).*\\QMicrosoft Outlook Security Notice\\E.*
+outlook_loading_xpath,[NAME:Subject; CLASS:RichEdit20WPT; INSTANCE:1]
+email_subject_xpath,[NAME:Subject; CLASS:RichEdit20WPT; INSTANCE:1]
+supplier_name_xapth,[NAME:From; CLASS:RichEdit20WPT; INSTANCE:2]
+total_attachments_xpath,[CLASS:NetUIAttachmentItemButton; INSTANCE:1]
+total_attachments_save_window_xpath,[TEXT:All attachments from unread emails have been saved to: C:\\EmailAttachments\\]
+outlook_window_title,Microsoft Outlook
+one_login_title,OneLogin - Google Chrome
+skip_button_xpath,[CLASS:Button; NAME:skip]
+search_textbox_xpath,[CLASS:Edit; NAME:search-input; TEXT:Search]
+ebs_java_xpath,[CLASS:TextBlock; NAME:EBS Prod; TEXT:EBS Prod]
+search_title,//div/following-sibling::*[@title='Search']
+google_url,https://google.com
+clear_browse_data,chrome://settings/clearBrowserData
+one_login_username,username
+one_login_browser_xpath,"//*[contains(text(),'Add OneLogin to your browser')]"
+one_login_password_xpath,password
+one_login_skip_xpath,"//*[contains(text(),'skip')]"
+ebs_search_input_xpath,search-input
+ebs_prod_xpath,"//*[contains(text(),'EBS Prod')]"
+ebs_ap_manager_xpath,"//*[contains(text(),'BIC NA FIN AP Manager')]"
+ebs_training_xpath,"//*[contains(text(),'EBS Training')]"
+ebs_dev1_xpath,"//*[contains(text(),'EBS Dev1')]"
+procced_button_xpath,//*[@id='proceed-button']
+ebs_invoices_xpath,"//*[contains(text(),'Invoices')]"
+ebs_entry_xpath,"//*[contains(text(),'Entry')]"
+ebs_invoice_batches_xpath,"//*[contains(text(),'Invoice Batches')]"
+ebs_launcher_window,[CLASS:#32770]
+chrome_download_window,chrome://downloads/
+scroll_down_xpath,arguments[0].scrollIntoView(true);
+java_update_window,[TITLE:Java Update Needed]
+later_button_xpath,[TEXT:Later; CLASS:Button]
+security_window_xpath,Security Warning
+run_button_xpath,[CLASS:JButton;TEXT:Run]
+check_box_xpath,[CLASS:JCheckBox]
+text_note_xpath,TEXT:Note]
+invoces_batches_screen,[text*=Invoice Batches (BIC NA FIN AP Manager)]
+text_feild_xpath,[TEXT:FRM-40202: Field must be entered.]
+text_error_xpath,[TEXT:Error]
+find_receipnts_xpath,[text*=Find Receipts for Matching (BIC NA FIN AP Manager)]
+text_caution_xpath,[TEXT:Caution]
+re_enter_xpath,[TEXT:APP-SQLAP-10024: This value already exists.  \n\nRe-enter.]
+text_query_no_recods_xpath,[TEXT:FRM-40350:Query caused no records to be retrieved.]
+text_decision_xpath,[text:Decision]
+text_default_payments_xpath,"[TEXT:APP-SQLAP-10115: Payables defaults the payment terms from\n""
+					+ ""the supplier site to the invoice.  Verify the payment terms\n"" + ""for credit or debit memos.\n""
+					+ ""\n"" + ""You may want to change the payment terms to Immediate for\n"" + ""credit and debit memos.\n""
+					+ ""\n]"
+text_match_to_receipts_xpath,[text*=Match to Receipts]
+text_forms_xpath,[TEXT=Forms]
+invoice_workbench_xpath,[text*=Invoice Workbench (BIC NA FIN AP Manager)]
+file_upload_xpath,[TEXT:Has the file been uploaded successfully?]
+close_form_xpath,[TEXT:Close this form?]
+upload_page_xpath,[title='GFM Upload Page - Google Chrome']
+text_overbill_xpath,[TEXT:APP-SQLAP-10080: This match will result in an overbill.]
+text_close_xpath,[NAME:Close;TEXT:Close]
+text_no_changes_to_save,TEXT=FRM-40401: No changes to save.]
+text_last_record_xpath,[TEXT: FRM-40352:Last record of query retrieved.]
+text_want_to_save_xpath,[TEXT:Do you want to save the changes you have made?]
+text_purchase_order,"[TEXT:APP-SQLAP-10074: This purchase order line is closed.  You\n""
+					+ ""may want to review the purchase order before continuing with\n"" + ""this match.]"
+general_tab_coordinates,120:325
+lines_tab_coordinates,270:325
+po_column_coordinates,965:405
+hold_tab_coordinates,422:325
+press_down_coordinates,880:384
+line_total_amount_coordinates,815:135
+invoice_amount_coordinates,815:112
+qty_value_coordinates,555:500
+po_column_y_oordinates,880:192
+reason_list_coordinates,95:377
+purchase_order_coordinates,125:305
+oracle_application_title,[REGEXPTITLE:^(Oracle Applications)(\\s)([-])(\\s)]
+chrome_window,[CLASS:Chrome_WidgetWin_1]
+koozie_unit_price_coordinates,245:521

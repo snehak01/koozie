@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.apinvoice</groupId>
+    <artifactId>Account_Payable_Invoice</artifactId>
+    <version>1</version>
+    <packaging>pom</packaging>
+
+    <properties>
+        <maven.compiler.source>1.8</maven.compiler.source>
+        <maven.compiler.target>1.8</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <slf4j.version>2.0.7</slf4j.version>
+        <feign.version>10.0.1</feign.version>
+        <feign.form.version>3.4.1</feign.form.version>
+
+        <usecase.name>AP Invoice</usecase.name>
+        <usecase.code>invoice</usecase.code>
+        <usecase.version>${project.version}</usecase.version>
+        <usecase.model-version>${project.version}</usecase.model-version>
+
+        <odf2.version>10.2.8.47</odf2.version>
+        <bundle-versions-maven-plugin.version>0.0.30</bundle-versions-maven-plugin.version>
+        <bundle-maven-plugin.version>10.2.8.14</bundle-maven-plugin.version>
+
+        <bcb.repository.id>bcb-repository</bcb.repository.id>
+        <bcb.repository.url>http://localhost:18081/nexus/service/local/repositories/wf-machine-config-bundle/content/
+        </bcb.repository.url>
+        <package.repository.url>http://localhost:18081/nexus/service/local/repositories/releases/content/
+        </package.repository.url>
+    </properties>
+
+    <repositories>
+        <repository>
+            <id>wf-dependencies</id>
+            <url>https://repository.workfusion.com/content/repositories/wf-dependencies/</url>
+        </repository>
+        <repository>
+            <id>maven_central</id>
+            <name>Maven Central</name>
+            <url>https://repo.maven.apache.org/maven2/</url>
+        </repository>
+    </repositories>
+
+    <pluginRepositories>
+        <pluginRepository>
+            <id>wf-dependencies</id>
+            <url>https://repository.workfusion.com/content/repositories/wf-dependencies/</url>
+        </pluginRepository>
+    </pluginRepositories>
+
+    <distributionManagement>
+        <repository>
+            <id>${bcb.repository.id}</id>
+            <url>${bcb.repository.url}</url>
+        </repository>
+    </distributionManagement>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.workfusion.odf2</groupId>
+                <artifactId>odf2-bom</artifactId>
+                <version>${odf2.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.workfusion.component</groupId>
+                <artifactId>files</artifactId>
+                <version>1.3</version>
+            </dependency>
+            <!--<dependency>
+                <groupId>com.workfusion.component</groupId>
+                <artifactId>mail</artifactId>
+                <version>1.1</version>
+            </dependency>-->
+            <dependency>
+                <groupId>com.workfusion.component</groupId>
+                <artifactId>mail</artifactId>
+                <version>1.7-SNAPSHOT</version>
+            </dependency>
+            <dependency>
+                <groupId>com.workfusion.automation.rpa</groupId>
+                <artifactId>rpa-custom-elements</artifactId>
+                <version>1.5</version>
+                <exclusions>
+                    <exclusion>
+                        <groupId>com.google.guava</groupId>
+                        <artifactId>guava</artifactId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <profiles>
+        <profile>
+            <id>local</id>
+            <activation>
+                <activeByDefault>false</activeByDefault>
+            </activation>
+            <properties>
+                <workfusion.server.id>control-tower</workfusion.server.id>
+                <workfusion.environment.url>http://localhost:15280</workfusion.environment.url>
+            </properties>
+        </profile>
+        <profile>
+            <id>remote</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <properties>
+                <workfusion.server.id>remote-control-tower</workfusion.server.id>
+                <workfusion.environment.url>https://workfusion-lb.na.scribeopco.com/</workfusion.environment.url>
+            </properties>
+        </profile>
+         <!--<profile>
+            <id>prod</id>
+            <activation>
+                <activeByDefault>false</activeByDefault>
+            </activation>
+            <properties>
+                <workfusion.server.id>remote-control-tower-prod</workfusion.server.id>
+                <workfusion.environment.url>https://workfusionp-lb.na.scribeopco.com/</workfusion.environment.url>
+            </properties>
+        </profile>-->
+    </profiles>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.11.0</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-assembly-plugin</artifactId>
+                    <version>3.4.2</version>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>3.1.2</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-failsafe-plugin</artifactId>
+                    <version>3.1.2</version>
+                </plugin>
+
+                <plugin>
+                    <groupId>com.workfusion.odf</groupId>
+                    <artifactId>bundle-versions-maven-plugin</artifactId>
+                    <version>${bundle-versions-maven-plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>com.workfusion.odf</groupId>
+                    <artifactId>bundle-maven-plugin</artifactId>
+                    <version>${bundle-maven-plugin.version}</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.workfusion.automation.rpa</groupId>
+            <artifactId>rpa-custom-elements</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.workfusion.component</groupId>
+            <artifactId>files</artifactId>
+            <version>1.3</version>
+        </dependency>
+        <dependency>
+            <groupId>javax.annotation</groupId>
+            <artifactId>javax.annotation-api</artifactId>
+            <version>1.3</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>1.18.34</version>
+        </dependency>
+
+
+        <!-- https://mvnrepository.com/artifact/io.github.openfeign.form/feign-form -->
+        <dependency>
+            <groupId>io.github.openfeign.form</groupId>
+            <artifactId>feign-form</artifactId>
+            <version>3.8.0</version>
+        </dependency>
+
+        <!-- https://mvnrepository.com/artifact/io.github.openfeign/feign-gson -->
+        <dependency>
+            <groupId>io.github.openfeign</groupId>
+            <artifactId>feign-gson</artifactId>
+            <version>10.0.1</version>
+        </dependency>
+
+        <!-- https://mvnrepository.com/artifact/io.github.openfeign/feign-httpclient -->
+        <dependency>
+            <groupId>io.github.openfeign</groupId>
+            <artifactId>feign-httpclient</artifactId>
+            <version>13.3</version>
+        </dependency>
+
+        <!-- https://mvnrepository.com/artifact/io.github.openfeign/feign-slf4j -->
+        <dependency>
+            <groupId>io.github.openfeign</groupId>
+            <artifactId>feign-slf4j</artifactId>
+            <version>13.3</version>
+        </dependency>
+
+        <!-- https://mvnrepository.com/artifact/com.google.code.gson/gson -->
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.8.9</version>
+        </dependency>
+
+        <!-- https://mvnrepository.com/artifact/com.googlecode.json-simple/json-simple -->
+        <dependency>
+            <groupId>com.googlecode.json-simple</groupId>
+            <artifactId>json-simple</artifactId>
+            <version>1.1</version>
+        </dependency>
+
+
+        <!-- https://mvnrepository.com/artifact/org.json/json -->
+        <dependency>
+            <groupId>org.json</groupId>
+            <artifactId>json</artifactId>
+            <version>20231013</version>
+        </dependency>
+
+    </dependencies>
+
+    <modules>
+        <module>invoice-bcb</module>
+        <module>invoice-package</module>
+        <module>invoice-test</module>
+    </modules>
+</project>

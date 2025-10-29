@@ -1,0 +1,41 @@
+<?xml version="1.1" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.6.xsd">
+
+
+
+	<!-- <changeSet author="" id="odf2_demo_0009_v1_0013">
+		<update tableName="uc_invoice_bp_input_v1">
+			<column name="date" type="VARCHAR(max)" />
+			<column name="batch" type="VARCHAR(max)" />
+			<column name="supplier_name" type="VARCHAR(max)" />
+			<column name="email_subject" type="VARCHAR(max)" />
+			<column name="attached_file_name" type="VARCHAR(max)" />
+			<column name="minio_url" type="VARCHAR(max)" />
+			<column name="status" type="VARCHAR(max)" />
+			<column name="transaction_uuid" type="VARCHAR(max)" />
+			<column name="uuid" type="VARCHAR(max)" />
+			<column name="node" type="VARCHAR(max)" />
+		</update>
+	</changeSet>
+
+   <changeSet id="odf2_demo_0009_v1_0014" author="">
+		<addColumn tableName="uc_invoice_bp_input_v1">
+			<column name="error_screenshot" type="VARCHAR(max)" />
+		</addColumn>
+	</changeSet>
+	
+	
+	<changeSet id="odf2_demo_0009_v1_0015" author="">
+		<addColumn tableName="uc_invoice_bp_invoice_report_v1">
+			 <column name="exception_reason" type="VARCHAR(max)"/>
+		</addColumn>
+	</changeSet> -->
+	<!-- <changeSet id="odf2_demo_0009_v1_006" author="">
+		<loadData tableName="invoice_xpath_config_v1_0091"
+			file="xpath_datastore.csv"></loadData>
+	</changeSet> -->
+
+</databaseChangeLog>

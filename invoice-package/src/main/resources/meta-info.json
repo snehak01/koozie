@@ -1,0 +1,12 @@
+{
+  "WF_VERSION": "10.2.8.0",
+  "DATA_MODEL_VERSION": "1",
+  "TARGET_VERSION": "10.1.6",
+  "DESCRIPTION": "invoice package",
+  "USE_CASE_CODE": "invoice",
+  "INSTANCE": "https:\/\/wfhiggs.cloud.workfusion.com\/",
+  "USE_CASE_VERSION": "1",
+  "AUTHOR": "Created by ODF2 archetype",
+  "PACKAGE_DATE": "2024-05-08 10:49:12",
+  "NAME": "AP Invoice"
+}

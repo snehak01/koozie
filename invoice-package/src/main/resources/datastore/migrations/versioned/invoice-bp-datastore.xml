@@ -1,0 +1,319 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<!--
+    This file contains Liquibase migrations for the 'odf2-core' data model.
+    Manual changes to the file may cause instability and unpredictable behavior.
+    The file is intended to be updated exclusively by the 'Bundle Maven plugin'.
+    It is strongly advised to follow the designated automated process using this plugin for any modifications.
+-->
+
+<databaseChangeLog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.6.xsd">
+
+    <changeSet author="odf2-core" id="invoice_config_v1_0011" objectQuotingStrategy="LEGACY">
+        <createTable tableName="uc_invoice_bp_config_v1">
+            <column name="name" type="NVARCHAR(450)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="value" type="NVARCHAR(max)"/>
+            <column name="description" type="NVARCHAR(max)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="odf2-core" id="invoice_input_v1_0021" objectQuotingStrategy="LEGACY">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <not>
+                <tableExists tableName="uc_invoice_bp_input_v1"/>
+            </not>
+        </preConditions>
+        <createTable tableName="uc_invoice_bp_input_v1">
+            <column name="date" type="NVARCHAR(36)"/>
+            <column name="batch" type="NVARCHAR(36)"/>
+            <column name="supplier_name" type="NVARCHAR(36)"/>
+            <column name="email_subject" type="NVARCHAR(70)"/>
+            <column name="attached_file_name" type="NVARCHAR(70)"/>
+            <column name="minio_url" type="NVARCHAR(max)"/>
+            <column name="status" type="NVARCHAR(36)"/>
+            <column name="transaction_uuid" type="NVARCHAR(max)"/>
+            <column name="uuid" type="NVARCHAR(max)"/>
+            <column name="node" type="NVARCHAR(256)"/>
+            
+        </createTable>
+    </changeSet>
+
+    <changeSet author="odf2-core" id="invoice_submission_v1_0031" objectQuotingStrategy="LEGACY">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <not>
+                <tableExists tableName="uc_invoice_bp_submission_v1"/>
+            </not>
+        </preConditions>
+        <createTable tableName="uc_invoice_bp_submission_v1">
+            <column name="uuid" type="NVARCHAR(max)"/>
+            <column name="submission_uuid" type="NVARCHAR(max)"/>
+            <column name="field_name" type="NVARCHAR(36)"/>
+            <column name="extracted_value" type="NVARCHAR(max)"/>
+            <column name="enriched_value" type="NVARCHAR(max)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="odf2-core" id="invoice_supplier_names_v1_0041" objectQuotingStrategy="LEGACY">
+        <createTable tableName="uc_invoice_bp_supplier_names_v1">
+            <column name="supplier_email_domain" type="NVARCHAR(450)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="supplier_full_name" type="NVARCHAR(max)"/>
+            <column name="supplier_number" type="NVARCHAR(36)"/>
+            <column name="supplier_site" type="NVARCHAR(36)"/>
+            <column name="description" type="NVARCHAR(max)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="odf2-core" id="invoice_regex_pattern_v1_0051" objectQuotingStrategy="LEGACY">
+        <createTable tableName="uc_invoice_bp_regex_pattern_v1">
+            <column name="regex_name" type="NVARCHAR(450)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="regexp" type="NVARCHAR(max)"/>
+            <column name="description" type="NVARCHAR(max)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="odf2-core" id="invoice_state_tax_code_v1_0061" objectQuotingStrategy="LEGACY">
+        <createTable tableName="uc_invoice_bp_state_tax_code_v1">
+            <column name="tax_state" type="NVARCHAR(36)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="tax_code" type="NVARCHAR(36)"/>
+            <column name="description" type="NVARCHAR(max)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="odf2-core" id="invoice_inventory_ship_to_address_v1_0071" objectQuotingStrategy="LEGACY">
+        <createTable tableName="uc_invoice_bp_inventory_ship_to_address_v1">
+            <column name="ship_to_state" type="NVARCHAR(36)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="ship_to_address" type="NVARCHAR(max)"/>
+            <column name="description" type="NVARCHAR(max)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="odf2-core" id="invoice_report_v1_0081" objectQuotingStrategy="LEGACY">
+        <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+            <not>
+                <tableExists tableName="uc_invoice_bp_invoice_report_v1"/>
+            </not>
+        </preConditions>
+        <createTable tableName="uc_invoice_bp_invoice_report_v1">
+            <column name="transaction_uuid" type="NVARCHAR(max)"/>
+            <column name="batch" type="NVARCHAR(36)"/>
+            <column name="supplier_name" type="NVARCHAR(max)"/>
+            <column name="invoice_number" type="NVARCHAR(36)"/>
+            <column name="invoice_date" type="NVARCHAR(36)"/>
+            <column name="status" type="NVARCHAR(36)"/>
+            <column name="year_and_week" type="NVARCHAR(36)"/>
+           
+            
+        </createTable>
+    </changeSet>
+    
+    <changeSet author="odf2-core" id="invoice_bp_invoice_email_monitor2_v1" objectQuotingStrategy="LEGACY">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="ds_uc_invoice_bp_invoice_email_monitor2_v1"/>
+            </not>
+        </preConditions>
+        <createTable tableName="uc_invoice_bp_invoice_email_monitor2_v1">
+            <column defaultValueComputed="NEWID()" name="uuid" type="NVARCHAR(36)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="monitor_class" type="NVARCHAR(256)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="polling_interval" type="NVARCHAR(256)"/>
+            <column name="sleep_time" type="NVARCHAR(256)"/>
+            <column name="max_loops" type="int"/>
+            <column name="max_running_time" type="NVARCHAR(256)"/>
+        </createTable>
+    </changeSet>
+
+
+    <!--
+        <changeSet author="odf2-core" id="invoice_v1_001inv" objectQuotingStrategy="LEGACY">
+            <createTable tableName="uc_invoice_bp_config_v1">
+                <column name="name" type="NVARCHAR(450)">
+                    <constraints nullable="false"/>
+                </column>
+                <column name="value" type="NVARCHAR(max)"/>
+                <column name="description" type="NVARCHAR(max)"/>
+            </createTable>
+        </changeSet>
+
+        <changeSet author="odf2-core" id="invoice_v1_002inv" objectQuotingStrategy="LEGACY">
+            <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+                <not>
+                    <tableExists tableName="uc_invoice_bp_input_v1"/>
+                </not>
+            </preConditions>
+            <createTable tableName="uc_invoice_bp_input_v1">
+                <column name="input_date" type="NVARCHAR(36)"/>
+                <column name="batch" type="NVARCHAR(36)"/>
+                <column name="input_uuid" type="NVARCHAR(max)"/>
+            </createTable>
+        </changeSet>
+
+        <changeSet author="odf2-core" id="invoice_v1_003inv" objectQuotingStrategy="LEGACY">
+            <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+                <not>
+                    <tableExists tableName="uc_invoice_bp_transaction_v1"/>
+                </not>
+            </preConditions>
+            <createTable tableName="uc_invoice_bp_transaction_v1">
+                <column name="input_uuid" type="NVARCHAR(max)"/>
+                <column name="transaction_uuid" type="NVARCHAR(max)"/>
+                <column name="batch" type="NVARCHAR(36)"/>
+                <column name="supplier_name" type="NVARCHAR(36)"/>
+                <column name="invoice_number" type="NVARCHAR(36)"/>
+                <column name="minio_url" type="NVARCHAR(max)"/>
+                <column name="status" type="NVARCHAR(36)"/>
+            </createTable>
+        </changeSet>
+
+        <changeSet author="odf2-core" id="invoice_bp_submission_v1" objectQuotingStrategy="LEGACY">
+            <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+                <not>
+                    <tableExists tableName="uc_invoice_bp_submission_v1"/>
+                </not>
+            </preConditions>
+            <createTable tableName="uc_invoice_bp_submission_v1">
+                <column name="transaction_uuid" type="NVARCHAR(max)"/>
+                <column name="submission_uuid" type="NVARCHAR(max)"/>
+                <column name="field_name" type="NVARCHAR(36)"/>
+                <column name="extracted_value" type="NVARCHAR(36)"/>
+                <column name="enriched_value" type="NVARCHAR(36)"/>
+            </createTable>
+        </changeSet>
+
+        <changeSet author="odf2-core" id="invoice_bp_invoice_report_v1" objectQuotingStrategy="LEGACY">
+            <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+                <not>
+                    <tableExists tableName="uc_invoice_bp_invoice_report_v1"/>
+                </not>
+            </preConditions>
+            <createTable tableName="uc_invoice_bp_invoice_report_v1">
+                <column name="name_of_vendor" type="NVARCHAR(36)"/>
+                <column name="invoice_number" type="NVARCHAR(36)"/>
+                <column name="invoice_date" type="NVARCHAR(36)"/>
+                <column name="status" type="NVARCHAR(36)"/>
+                <column name="invoice_submitted_date" type="NVARCHAR(36)"/>
+                <column name="year_and_week" type="NVARCHAR(36)"/>
+            </createTable>
+        </changeSet>
+
+        <changeSet author="odf2-core" id="invoice_email_id_v1" objectQuotingStrategy="LEGACY">
+            <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+                <not>
+                    <tableExists tableName="uc_invoice_email_id_v1"/>
+                </not>
+            </preConditions>
+            <createTable tableName="uc_invoice_email_id_v1">
+                <column name="name" type="NVARCHAR(36)"/>
+                <column name="email_id" type="NVARCHAR(max)"/>
+                <column name="description" type="NVARCHAR(max)"/>
+            </createTable>
+        </changeSet>
+
+        <changeSet author="odf2-core" id="invoice_v1_001inv" objectQuotingStrategy="LEGACY">
+         <createTable tableName="uc_invoice_bp_config_v1">
+             <column name="name" type="NVARCHAR(450)">
+                 <constraints nullable="false"/>
+             </column>
+             <column name="value" type="NVARCHAR(max)"/>
+             <column name="description" type="NVARCHAR(max)"/>
+         </createTable>
+        </changeSet>
+
+        <changeSet author="odf2-core" id="invoice_v1_002inv" objectQuotingStrategy="LEGACY">
+         <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+             <not>
+                 <tableExists tableName="uc_invoice_bp_input_v1"/>
+             </not>
+         </preConditions>
+         <createTable tableName="uc_invoice_bp_input_v1">
+             <column name="input_date" type="datetime2"/>
+             <column name="batch" type="NVARCHAR(36)"/>
+             <column name="input_uuid" type="NVARCHAR(max)"/>
+         </createTable>
+        </changeSet>
+
+        <changeSet author="odf2-core" id="invoice_v1_004inv" objectQuotingStrategy="LEGACY">
+         <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+             <not>
+                 <tableExists tableName="uc_invoice_bp_transaction_v1"/>
+             </not>
+         </preConditions>
+         <createTable tableName="uc_invoice_bp_transaction_v1">
+             <column name="date" type="datetime2"/>
+             <column name="input_uuid" type="NVARCHAR(max)"/>
+             <column name="transaction_uuid" type="NVARCHAR(max)"/>
+             <column name="batch" type="NVARCHAR(36)"/>
+             <column name="invoice_number" type="NVARCHAR(36)"/>
+             <column name="supplier_name" type="NVARCHAR(36)"/>
+             <column name="minio_url" type="NVARCHAR(max)"/>
+             <column name="status" type="NVARCHAR(36)"/>
+         </createTable>
+        </changeSet>
+
+        <changeSet author="odf2-core" id="invoice_bp_submission_v1" objectQuotingStrategy="LEGACY">
+         <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+             <not>
+                 <tableExists tableName="uc_invoice_bp_submission_v1"/>
+             </not>
+         </preConditions>
+         <createTable tableName="uc_invoice_bp_submission_v1">
+             <column name="transaction_uuid" type="NVARCHAR(max)"/>
+             <column name="submission_uuid" type="NVARCHAR(max)"/>
+             <column name="field_name" type="NVARCHAR(36)"/>
+             <column name="extracted_value" type="NVARCHAR(36)"/>
+             <column name="enriched_value" type="NVARCHAR(36)"/>
+         </createTable>
+        </changeSet>
+
+        <changeSet author="odf2-core" id="invoice_email_id_v1" objectQuotingStrategy="LEGACY">
+         <preConditions onError="HALT" onFail="MARK_RAN" onSqlOutput="IGNORE">
+             <not>
+                 <tableExists tableName="uc_invoice_email_id_v1"/>
+             </not>
+         </preConditions>
+         <createTable tableName="uc_invoice_email_id_v1">
+             <column name="name" type="NVARCHAR(36)"/>
+             <column name="email_id" type="NVARCHAR(max)"/>
+             <column name="description" type="NVARCHAR(max)"/>
+         </createTable>
+        </changeSet>
+
+
+        <changeSet author="odf2-core" id="invoice_v1_001inv" objectQuotingStrategy="LEGACY">
+         <createTable tableName="uc_invoice_bp_sample_testingg_v1">
+             <column name="name" type="NVARCHAR(450)">
+                 <constraints nullable="false"/>
+             </column>
+             <column name="value" type="NVARCHAR(max)"/>
+             <column name="description" type="NVARCHAR(max)"/>
+         </createTable>
+        </changeSet>
+
+        -->
+        
+        
+	<changeSet author="odf2-core"
+		id="invoice_xpath_config_v1_0091" objectQuotingStrategy="LEGACY">
+		<createTable tableName="uc_invoice_xpath_bp_config_v1">
+			<column name="key" type="NVARCHAR(450)">
+				<constraints nullable="false" />
+			</column>
+			<column name="value" type="NVARCHAR(max)" />
+		</createTable>
+	</changeSet>
+        
+</databaseChangeLog>

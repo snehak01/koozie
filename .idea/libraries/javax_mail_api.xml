@@ -1,0 +1,16 @@
+<component name="libraryTable">
+  <library name="javax.mail.api" type="repository">
+    <properties maven-id="javax.mail:javax.mail-api:1.4.6" />
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/lib/javax.mail-api-1.4.6.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/activation-1.1.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$PROJECT_DIR$/lib/javax.mail-api-1.4.6-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$PROJECT_DIR$/lib/javax.mail-api-1.4.6-sources.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/activation-1.1-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>
